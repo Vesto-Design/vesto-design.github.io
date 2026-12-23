@@ -167,7 +167,7 @@ const own=!window.claude&&self===top&&!/claude|anthropic/.test(location.hostname
 $('share').onclick=async()=>{const url=own?location.href:PAGE;if(own&&navigator.share){try{await navigator.share({title:'Vesto Design',url})}catch{}}else copy(url,'Page link copied')};
 $('logo').onclick=()=>{const l=$('logo');l.classList.remove('play');void l.offsetWidth;l.classList.add('play')};
 // Visitor counts (Umami). Paste the Website ID between the quotes to switch it on.
-const UMAMI_ID='';
+const UMAMI_ID='d0f2b24a-8a11-49e0-adbd-83391377d195';
 if(own&&UMAMI_ID&&location.hostname==='vesto-design.github.io'){const u=document.createElement('script');u.src='https://cloud.umami.is/script.js';u.dataset.websiteId=UMAMI_ID;u.defer=true;document.head.append(u);$('note').hidden=false}
 // Contact card download, on your own hosting only (claude.ai does not allow .vcf files)
 if(own){$('vcf').hidden=false;$('vcf').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','N:Emmanuel;Opeoluwa;;;','FN:Opeoluwa Emmanuel','ORG:Vesto Design','TITLE:Mechatronics Engineer','EMAIL:owodoluope@gmail.com','URL:https://www.linkedin.com/in/vesto','END:VCARD'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Vesto Design.vcf';a.click()}}
